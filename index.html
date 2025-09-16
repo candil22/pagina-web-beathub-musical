@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeatHub - Registro</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0a0a 60%, #1a1a1a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            max-width: 420px;
+            width: 100%;
+            margin: 0 auto;
+            background: rgba(20,20,20,0.97);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px #000a, 0 1.5px 8px #ff003344;
+            padding: 2.8rem 2.2rem 2.2rem 2.2rem;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1.5px solid #222;
+        }
+        h1.neon {
+            font-size: 2.8rem;
+            margin-bottom: 1.7rem;
+            text-align: center;
+            letter-spacing: 0.07em;
+            color: #fff;
+            text-shadow: 0 0 16px #ff0033, 0 0 32px #fff;
+            font-weight: 900;
+        }
+        #register-form {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+        label {
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+            color: #fff;
+            letter-spacing: 0.02em;
+        }
+        input, select {
+            border-radius: 10px;
+            border: 1.5px solid #fff;
+            font-size: 1.05rem;
+            padding: 0.8rem 1rem;
+            background: #181818;
+            color: #fff;
+            outline: none;
+            transition: box-shadow 0.2s, border-color 0.2s, background 0.2s, color 0.2s;
+            box-shadow: 0 2px 8px #0003;
+            font-weight: 500;
+        }
+        input:focus, select:focus {
+            border-color: #ff0033;
+            box-shadow: 0 0 12px #ff0033cc;
+            background: #222;
+        }
+        button {
+            background: linear-gradient(90deg, #181818 60%, #222 100%) !important;
+            color: #fff !important;
+            border: 2px solid #fff !important;
+            font-weight: 700;
+            cursor: pointer;
+            text-shadow: none;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ff003344;
+            transition: box-shadow 0.2s, border-color 0.2s, background 0.2s, color 0.2s;
+            letter-spacing: 0.03em;
+            margin-top: 0.5rem;
+        }
+        button:hover {
+            box-shadow: 0 0 24px #ff0033, 0 0 8px #ff0033;
+            border-color: #ff0033 !important;
+            background: #222 !important;
+            color: #fff !important;
+        }
+        #btn-listo, #btn-finalizar {
+            margin-top: 1.2rem;
+        }
+        #btn-registrarse, #btn-correo {
+            margin-top: 0.2rem;
+        }
+        #registro-campos, #correo-campos {
+            margin-bottom: 0.5rem;
+        }
+        @media (max-width: 600px) {
+            .container {
+                max-width: 98vw;
+                padding: 1.2rem 0.5rem;
+            }
+            h1.neon {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="neon">BeatHub</h1>
+        <form id="register-form">
+            <div id="registro-campos" style="display:none;">
+                <label for="nombre">Nombre:</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Ingresa tu nombre" required autocomplete="off">
+                <label for="edad">Edad:</label>
+                <input type="number" id="edad" name="edad" placeholder="Ingresa tu edad" min="1" max="120" required>
+                <label for="tema">Tema:</label>
+                <select id="tema" name="tema">
+                    <option value="oscuro">Oscuro</option>
+                    <option value="claro">Claro</option>
+                </select>
+                <label for="genero">Género de preferencia:</label>
+                <select id="genero" name="genero" required>
+                    <option value="">Selecciona un género</option>
+                    <option value="pop">Pop</option>
+                    <option value="rock">Rock</option>
+                    <option value="reggaeton">Reggaetón</option>
+                    <option value="electronica">Electrónica</option>
+                </select>
+                <button type="button" id="btn-listo">Listo</button>
+            </div>
+            <button type="button" id="btn-registrarse">Registrarse</button>
+            <button type="button" id="btn-correo">Iniciar sesión</button>
+            <div id="correo-campos" style="display:none;">
+                <label for="correo">Correo electrónico:</label>
+                <input type="email" id="correo" name="correo" placeholder="Ingresa tu correo">
+                <label for="password">Contraseña:</label>
+                <input type="password" id="password" name="password" placeholder="Ingresa tu contraseña">
+                <button type="button" id="btn-finalizar">¡Listo!</button>
+            </div>
+        </form>
+    </div>
+    <!-- Cuadro de contacto con el desarrollador -->
+    <div class="contacto-desarrollador" style="max-width:420px;margin:2.5rem auto 2rem auto;background:rgba(20,20,20,0.97);border-radius:18px;box-shadow:0 4px 16px #0006;padding:1.5rem 1.2rem;color:#fff;display:flex;flex-direction:column;align-items:center;">
+        <h3 style="margin-bottom:1rem;font-size:1.25rem;color:#00b33c;text-shadow:0 0 8px #00b33c;">Contacto del desarrollador</h3>
+        <div style="margin-bottom:0.7rem;"><b>Correo:</b> <a href="mailto:nicocandil46@gmail.com" style="color:#ff0033;text-decoration:none;">nicocandil46@gmail.com</a></div>
+        <div style="margin-bottom:0.7rem;"><b>Instagram:</b> <a href="https://instagram.com/Beathub" target="_blank" style="color:#00b33c;text-decoration:none;">@Beathub</a></div>
+        <div><b>Teléfono:</b> <a href="tel:3005397767" style="color:#ff0033;text-decoration:none;">3005397767</a></div>
+    </div>
+    <script src="java/main.js"></script>
+    <div id="mensaje-bienvenida" class="mensaje-bienvenida" style="display:none;"></div>
+</body>
+</html>

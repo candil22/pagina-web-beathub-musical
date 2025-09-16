@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Crea tu playlist</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #181818 60%, #23232a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            transition: background 0.3s;
+        }
+        .theme-light {
+            background: linear-gradient(135deg, #f3f6fa 60%, #fff 100%) !important;
+        }
+        .playlist-container {
+            max-width: 700px;
+            width: 100%;
+            margin: 3rem auto;
+            background: rgba(30,30,30,0.97);
+            border-radius: 28px;
+            box-shadow: 0 8px 32px #000a, 0 1.5px 8px #ff003344;
+            color: #fff;
+            padding: 2.5rem 2rem 2rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: background 0.3s, color 0.3s;
+        }
+        .theme-light .playlist-container {
+            background: #fff;
+            color: #111;
+            box-shadow: 0 8px 32px #00b33c33;
+        }
+        .playlist-titulo {
+            font-size: 2.3rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 0.7rem;
+            color: #fff;
+            text-shadow: 0 0 18px #ff0033, 0 0 32px #fff;
+            letter-spacing: 2px;
+            transition: color 0.3s, text-shadow 0.3s;
+        }
+        .theme-light .playlist-titulo {
+            color: #00b33c;
+            text-shadow: 0 0 18px #00b33c55, 0 0 32px #fff;
+        }
+        .playlist-subtitulo {
+            font-size: 1.2rem;
+            color: #bbb;
+            text-align: center;
+            margin-bottom: 2.2rem;
+            transition: color 0.3s;
+        }
+        .theme-light .playlist-subtitulo {
+            color: #222;
+        }
+        .tarjetas-musicales {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .tarjeta-musical {
+            background: #23232a;
+            border-radius: 18px;
+            box-shadow: 0 0 12px #ff003344;
+            color: #fff;
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            position: relative;
+            transition: box-shadow 0.2s, border-color 0.2s, background 0.2s, color 0.3s;
+            min-height: 110px;
+        }
+        .theme-light .tarjeta-musical {
+            background: #f3f6fa;
+            color: #111;
+            box-shadow: 0 0 12px #00b33c33;
+        }
+        .tarjeta-musical img {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            object-fit: cover;
+            box-shadow: 0 0 8px #0008;
+            border: 2px solid #ff0033;
+            background: #fff;
+            flex-shrink: 0;
+            transition: border 0.3s, background 0.3s;
+        }
+        .theme-light .tarjeta-musical img {
+            border: 2px solid #00b33c;
+            background: #fff;
+        }
+        .info-musical {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+            min-width: 0;
+        }
+        .nombre-cancion {
+            font-size: 1.18rem;
+            font-weight: bold;
+            margin-bottom: 0.2rem;
+        }
+        .artista-cancion {
+            font-size: 1.05rem;
+            color: #ff0033;
+            margin-bottom: 0.2rem;
+            transition: color 0.3s;
+        }
+        .theme-light .artista-cancion {
+            color: #00b33c;
+        }
+        .agregar-btn {
+            background: #000;
+            color: #fff;
+            border: 2px solid #fff;
+            border-radius: 0 18px 0 18px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            padding: 0.5rem 1.3rem;
+            cursor: pointer;
+            min-width: 120px;
+            max-width: 120px;
+            text-align: center;
+            transition: box-shadow 0.2s, border-color 0.2s, background 0.2s, color 0.2s;
+            display: inline-block;
+        }
+        .agregar-btn:hover {
+            box-shadow: 0 0 12px #ff0033;
+            border-color: #ff0033;
+            background: #23232a;
+            color: #ff0033;
+        }
+        .theme-light .agregar-btn {
+            background: #fff;
+            color: #00b33c;
+            border: 2px solid #00b33c;
+        }
+        .theme-light .agregar-btn:hover {
+            box-shadow: 0 0 12px #00b33c;
+            border-color: #00b33c;
+            background: #e6e6e6;
+            color: #111;
+        }
+        .mensaje-agregado {
+            position: absolute;
+            left: 50%;
+            bottom: -2.2rem;
+            transform: translateX(-50%);
+            background: #00b33c;
+            color: #fff;
+            padding: 0.5rem 1.5rem;
+            border-radius: 0 18px 0 18px;
+            font-size: 1rem;
+            font-weight: bold;
+            box-shadow: 0 0 12px #00b33c88;
+            opacity: 0;
+            animation: fadeInOut 3s forwards;
+            pointer-events: none;
+            min-width: 220px;
+            text-align: center;
+            transition: background 0.3s, color 0.3s;
+        }
+        .theme-light .mensaje-agregado {
+            background: #00b33c;
+            color: #fff;
+            box-shadow: 0 0 12px #00b33c88;
+        }
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: translateX(-50%) translateY(10px);}
+            10% { opacity: 1; transform: translateX(-50%) translateY(0);}
+            90% { opacity: 1; transform: translateX(-50%) translateY(0);}
+            100% { opacity: 0; transform: translateX(-50%) translateY(-10px);}
+        }
+        @media (max-width: 800px) {
+            .playlist-container {
+                max-width: 98vw;
+                padding: 1.2rem 0.5rem;
+            }
+            .tarjeta-musical img {
+                width: 60px;
+                height: 60px;
+            }
+            .agregar-btn {
+                min-width: 90px;
+                max-width: 90px;
+            }
+            .mensaje-agregado {
+                min-width: 160px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <script>
+    // Aplica modo claro si corresponde
+    if (localStorage.getItem('tema') === 'claro') {
+        document.body.classList.add('theme-light');
+    }
+    </script>
+    <div class="playlist-container">
+        <div class="playlist-titulo">Crea tu playlist</div>
+        <div class="playlist-subtitulo">Agrega tus canciones favoritas</div>
+        <div class="tarjetas-musicales" id="tarjetas-musicales">
+            <!-- Tarjetas generadas por JS -->
+        </div>
+    </div>
+    <script>
+    // Canciones de ejemplo
+    const canciones = [
+        {
+            nombre: 'Blinding Lights',
+            artista: 'The Weeknd',
+            img: 'https://i.scdn.co/image/ab67616d0000b273c6b6e6e3e1a7e2e2e2e2e2e2'
+        },
+        {
+            nombre: 'Tusa',
+            artista: 'Karol G & Nicki Minaj',
+            img: 'https://i.scdn.co/image/ab67616d0000b273e6e6e6e6e6e6e6e6e6e6e6e6'
+        },
+        {
+            nombre: 'Levitating',
+            artista: 'Dua Lipa',
+            img: 'https://i.scdn.co/image/ab67616d0000b273f6f6f6f6f6f6f6f6f6f6f6f6'
+        },
+        {
+            nombre: 'Goosebumps',
+            artista: 'Travis Scott',
+            img: 'https://i.scdn.co/image/ab67616d0000b273d6d6d6d6d6d6d6d6d6d6d6d6'
+        },
+        {
+            nombre: 'Rap God',
+            artista: 'Eminem',
+            img: 'https://i.scdn.co/image/ab67616d0000b273b6b6b6b6b6b6b6b6b6b6b6b6'
+        }
+    ];
+    // Guardar canciones agregadas en localStorage bajo 'miPlaylist'
+    let miPlaylist = JSON.parse(localStorage.getItem('miPlaylist') || '[]');
+    const tarjetas = document.getElementById('tarjetas-musicales');
+    function renderTarjetas() {
+        tarjetas.innerHTML = '';
+        canciones.forEach((c, idx) => {
+            const agregada = miPlaylist.some(x => x.nombre === c.nombre && x.artista === c.artista);
+            const card = document.createElement('div');
+            card.className = 'tarjeta-musical';
+            card.innerHTML = `
+                <img src="${c.img}" alt="${c.nombre}">
+                <div class="info-musical">
+                    <div class="nombre-cancion">${c.nombre}</div>
+                    <div class="artista-cancion">${c.artista}</div>
+                </div>
+                <button class="agregar-btn"${agregada ? ' disabled' : ''}>${agregada ? 'Agregada' : 'Agregar'}</button>
+            `;
+            const btn = card.querySelector('.agregar-btn');
+            btn.onclick = function() {
+                if (!agregada) {
+                    miPlaylist.push(c);
+                    localStorage.setItem('miPlaylist', JSON.stringify(miPlaylist));
+                    btn.textContent = 'Agregada';
+                    btn.disabled = true;
+                    if (!card.querySelector('.mensaje-agregado')) {
+                        const msg = document.createElement('div');
+                        msg.className = 'mensaje-agregado';
+                        msg.textContent = 'Canción agregada exitosamente';
+                        card.appendChild(msg);
+                        setTimeout(() => {
+                            msg.remove();
+                        }, 3000);
+                    }
+                }
+            };
+            tarjetas.appendChild(card);
+        });
+    }
+    renderTarjetas();
+    </script>
+</body>
+</html>

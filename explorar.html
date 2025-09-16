@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explora</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .explorar-titulo { text-align: center; margin-top: 2rem; font-size: 2.5rem; color: #fff; }
+        .explorar-subtitulo { text-align: center; margin-bottom: 2.5rem; font-size: 1.2rem; color: #fff; }
+        .genero-titulo { margin: 2.5rem 0 1rem 1.5rem; font-size: 1.5rem; color: #ff0033; font-weight: bold; }
+        .fila-tarjetas { display: flex; gap: 1.5rem; overflow-x: auto; padding: 0 1.5rem 1.5rem 1.5rem; }
+        .buscador-animado {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        #buscador {
+            width: 100%;
+            max-width: 600px;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 2rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        #buscador.activo {
+            box-shadow: 0 0 0 3px rgba(255, 0, 51, 0.5);
+        }
+        .tarjeta-musical {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .tarjeta-musical.oculta {
+            opacity: 0;
+            transform: scale(0.9);
+            pointer-events: none;
+        }
+        /* .tarjeta-musical, .tarjeta-musical img, .nombre-cancion, .artista se heredan del style.css */
+    </style>
+</head>
+<body style="background:#000;">
+    <div class="sidebar">
+        <button class="perfil-btn" onclick="window.location.href='perfil.html'">Perfil</button>
+        <button class="perfil-btn" onclick="window.location.href='explorar.html'">Explorar</button>
+        <button class="perfil-btn" onclick="window.location.href='inicio.html'">Inicio</button>
+    </div>
+    <div class="container" style="max-width:1200px;">
+        <div class="explorar-titulo">Explora</div>
+        <div class="explorar-subtitulo">Explora nuevas canciones, álbumes y artistas</div>
+        <div class="buscador-animado">
+            <input type="text" id="buscador" placeholder="Buscar canciones, álbumes o artistas...">
+        </div>
+
+        <!-- Reggaeton -->
+        <div class="genero-titulo">Reggaeton</div>
+        <div class="fila-tarjetas">
+            <div class="tarjeta-musical">
+                <img src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/2/2d/Karol_G_and_Nicki_Minaj_-_Tusa.png&w=180&h=120&fit=cover" alt="Tusa" loading="lazy">
+                <div class="nombre-cancion">Tusa</div>
+                <div class="artista">Karol G & Nicki Minaj</div>
+            </div>
+            <div class="tarjeta-musical">
+                <img src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/2/2d/Ozuna_-_Baila_Baila_Baila.png&w=180&h=120&fit=cover" alt="Baila Baila Baila" loading="lazy">
+                <div class="nombre-cancion">Baila Baila Baila</div>
+                <div class="artista">Ozuna</div>
+            </div>
+            <div class="tarjeta-musical">
+                <img src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/2/2e/Bad_Bunny_and_Jhay_Cortez_-_Dakiti.png&w=180&h=120&fit=cover" alt="Dákiti" loading="lazy">
+                <div class="nombre-cancion">Dákiti</div>
+                <div class="artista">Bad Bunny & Jhay Cortez</div>
+            </div>
+            <div class="tarjeta-musical">
+                <img src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/0/0c/Bad_Bunny_-_YHLQMDLG.png&w=180&h=120&fit=cover" alt="Yo Perreo Sola" loading="lazy">
+                <div class="nombre-cancion">Yo Perreo Sola</div>
+                <div class="artista">Bad Bunny</div>
+            </div>
+        </div>
+
+        <!-- Hip Hop -->
+        <div class="genero-titulo">Hip Hop</div>
+        <div class="fila-tarjetas">
+            <div class="tarjeta-musical">
+                <img src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/2/2e/Kendrick_Lamar_-_DAMN.png&w=180&h=120&fit=cover" alt="HUMBLE." loading="lazy">
+                <div class="nombre-cancion">HUMBLE.</div>
+                <div class="artista">Kendrick Lamar</div>
+            </div>
+            <div class="tarjeta-musical">
+                <img src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/4/4b/Drake_-_Scorpion.png&w=180&h=120&fit=cover" alt="God's Plan" loading="lazy">
+                <div class="nombre-cancion">God's Plan</div>
+                <div class="artista">Drake</div>
+            </div>
+            <div class="tarjeta-musical">
+                <img src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/9/9b/Post_Malone_-_Hollywood%27s_Bleeding.png&w=180&h=120&fit=cover" alt="Wow." loading="lazy">
+                <div class="nombre-cancion">Wow.</div>
+                <div class="artista">Post Malone</div>
+            </div>
+            <div class="tarjeta-musical">
+                <img src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/9/97/Travis_Scott_-_Astroworld.png&w=180&h=120&fit=cover" alt="SICKO MODE" loading="lazy">
+                <div class="nombre-cancion">SICKO MODE</div>
+                <div class="artista">Travis Scott</div>
+            </div>
+        </div>
+
+        <!-- Trap -->
+        <div class="genero-titulo">Trap</div>
+        <div class="fila-tarjetas">
+            <div class="tarjeta-musical">
+                <img src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/6/6e/Travis_Scott_-_Birds_in_the_Trap_Sing_McKnight.png&w=180&h=120&fit=cover" alt="Goosebumps" loading="lazy">
+                <div class="nombre-cancion">Goosebumps</div>
+                <div class="artista">Travis Scott</div>
+            </div>
+            <div class="tarjeta-musical">
+                <img src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/7/7e/Future_-_DS2.png&w=180&h=120&fit=cover" alt="Where Ya At" loading="lazy">
+                <div class="nombre-cancion">Where Ya At</div>
+                <div class="artista">Future ft. Drake</div>
+            </div>
+            <div class="tarjeta-musical">
+                <img src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/9/9b/Post_Malone_-_Hollywood%27s_Bleeding.png&w=180&h=120&fit=cover" alt="Saint-Tropez" loading="lazy">
+                <div class="nombre-cancion">Saint-Tropez</div>
+                <div class="artista">Post Malone</div>
+            </div>
+            <div class="tarjeta-musical">
+                <img src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/4/4d/Lil_Uzi_Vert_-_Eternal_Atake.png&w=180&h=120&fit=cover" alt="Baby Pluto" loading="lazy">
+                <div class="nombre-cancion">Baby Pluto</div>
+                <div class="artista">Lil Uzi Vert</div>
+            </div>
+        </div>
+
+        <!-- Pop -->
+        <div class="genero-titulo">Pop</div>
+        <div class="fila-tarjetas">
+            <div class="tarjeta-musical">
+                <img src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/0/09/The_Weeknd_-_After_Hours.png&w=180&h=120&fit=cover" alt="Blinding Lights" loading="lazy">
+                <div class="nombre-cancion">Blinding Lights</div>
+                <div class="artista">The Weeknd</div>
+            </div>
+            <div class="tarjeta-musical">
+                <img src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/0/0b/Dua_Lipa_-_Future_Nostalgia_%28Official_Album_Cover%29.png&w=180&h=120&fit=cover" alt="Levitating" loading="lazy">
+                <div class="nombre-cancion">Levitating</div>
+                <div class="artista">Dua Lipa</div>
+            </div>
+            <div class="tarjeta-musical">
+                <img src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/a/a0/Harry_Styles_-_Harry%27s_House.png&w=180&h=120&fit=cover" alt="As It Was" loading="lazy">
+                <div class="nombre-cancion">As It Was</div>
+                <div class="artista">Harry Styles</div>
+            </div>
+            <div class="tarjeta-musical">
+                <img src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/0/02/Taylor_Swift_-_1989.png&w=180&h=120&fit=cover" alt="Shake It Off" loading="lazy">
+                <div class="nombre-cancion">Shake It Off</div>
+                <div class="artista">Taylor Swift</div>
+            </div>
+        </div>
+
+        <!-- Rap -->
+        <div class="genero-titulo">Rap</div>
+        <div class="fila-tarjetas">
+            <div class="tarjeta-musical">
+                <img src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/8/8b/Eminem_-_The_Marshall_Mathers_LP_2.png&w=180&h=120&fit=cover" alt="Rap God" loading="lazy">
+                <div class="nombre-cancion">Rap God</div>
+                <div class="artista">Eminem</div>
+            </div>
+            <div class="tarjeta-musical">
+                <img src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/2/2e/Kendrick_Lamar_-_DAMN.png&w=180&h=120&fit=cover" alt="DNA." loading="lazy">
+                <div class="nombre-cancion">DNA.</div>
+                <div class="artista">Kendrick Lamar</div>
+            </div>
+            <div class="tarjeta-musical">
+                <img src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/4/4b/Drake_-_Scorpion.png&w=180&h=120&fit=cover" alt="Nonstop" loading="lazy">
+                <div class="nombre-cancion">Nonstop</div>
+                <div class="artista">Drake</div>
+            </div>
+            <div class="tarjeta-musical">
+                <img src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/7/7e/Future_-_DS2.png&w=180&h=120&fit=cover" alt="Stick Talk" loading="lazy">
+                <div class="nombre-cancion">Stick Talk</div>
+                <div class="artista">Future</div>
+            </div>
+        </div>
+
+        <!-- Techno -->
+        <div class="genero-titulo">Techno</div>
+        <div class="fila-tarjetas">
+            <div class="tarjeta-musical">
+                <img src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/6/6e/David_Guetta_-_Nothing_but_the_Beat.png&w=180&h=120&fit=cover" alt="Titanium" loading="lazy">
+                <div class="nombre-cancion">Titanium</div>
+                <div class="artista">David Guetta ft. Sia</div>
+            </div>
+            <div class="tarjeta-musical">
+                <img src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/7/7b/Martin_Garrix_-_Animals.png&w=180&h=120&fit=cover" alt="Animals" loading="lazy">
+                <div class="nombre-cancion">Animals</div>
+                <div class="artista">Martin Garrix</div>
+            </div>
+            <div class="tarjeta-musical">
+                <img src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/0/02/Avicii_wake_me_up_single_cover.jpg&w=180&h=120&fit=cover" alt="Wake Me Up" loading="lazy">
+                <div class="nombre-cancion">Wake Me Up</div>
+                <div class="artista">Avicii</div>
+            </div>
+            <div class="tarjeta-musical">
+                <img src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/2/2e/Calvin_Harris_-_Motion.png&w=180&h=120&fit=cover" alt="Summer" loading="lazy">
+                <div class="nombre-cancion">Summer</div>
+                <div class="artista">Calvin Harris</div>
+            </div>
+        </div>
+    </div>
+    <script>
+    // Activar modo claro si el usuario lo eligió
+    document.addEventListener('DOMContentLoaded', function() {
+        if (localStorage.getItem('tema') === 'claro') {
+            document.body.classList.add('theme-light');
+        }
+        // Animación buscador
+        const buscador = document.getElementById('buscador');
+        buscador.addEventListener('focus', function() {
+            buscador.classList.add('activo');
+        });
+        buscador.addEventListener('blur', function() {
+            buscador.classList.remove('activo');
+        });
+
+        // Filtrado animado de tarjetas musicales
+        buscador.addEventListener('input', function() {
+            const filtro = buscador.value.trim().toLowerCase();
+            // Todas las filas de tarjetas
+            document.querySelectorAll('.fila-tarjetas').forEach(fila => {
+                let algunaVisible = false;
+                fila.querySelectorAll('.tarjeta-musical').forEach(card => {
+                    const nombre = card.querySelector('.nombre-cancion').textContent.toLowerCase();
+                    const artista = card.querySelector('.artista').textContent.toLowerCase();
+                    if (filtro === "" || nombre.includes(filtro) || artista.includes(filtro)) {
+                        card.classList.remove('oculta');
+                        algunaVisible = true;
+                    } else {
+                        card.classList.add('oculta');
+                    }
+                });
+                // Oculta la fila si no hay ninguna tarjeta visible
+                fila.style.display = Array.from(fila.querySelectorAll('.tarjeta-musical')).some(card => !card.classList.contains('oculta')) ? 'flex' : 'none';
+            });
+        });
+    });
+    </script>
+</body>
+</html>

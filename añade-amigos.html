@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Añade amigos</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <script>
+    // Aplica modo claro si corresponde
+    if (localStorage.getItem('tema') === 'claro') {
+        document.body.classList.add('theme-light');
+    }
+    </script>
+    <div class="amigos-container">
+        <div class="amigos-titulo">Añade amigos</div>
+        <div class="amigos-desc">Añade a tus amigos por su nombre de usuario</div>
+        <div class="amigos-buscador">
+            <input type="text" id="buscador-amigos" placeholder="Buscar usuario...">
+        </div>
+        <div class="amigos-lista" id="amigos-lista">
+            <!-- Perfiles falsos generados por JS -->
+        </div>
+    </div>
+    <script src="java/main.js"></script>
+</body>
+</html>
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: background 0.3s, color 0.3s;
+        }
+        .theme-light .amigos-container {
+            background: #f3f6fa;
+            color: #111;
+            box-shadow: 0 8px 32px #00b33c33;
+        }
+        .amigos-titulo {
+            font-size: 2.3rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 0.7rem;
+            color: #fff;
+            text-shadow: 0 0 18px #ff0033, 0 0 32px #fff;
+            letter-spacing: 2px;
+            transition: color 0.3s, text-shadow 0.3s;
+        }
+        .theme-light .amigos-titulo {
+            color: #00b33c;
+            text-shadow: 0 0 18px #00b33c55, 0 0 32px #fff;
+        }
+        .amigos-desc {
+            font-size: 1.1rem;
+            color: #bbb;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            transition: color 0.3s;
+        }
+        .theme-light .amigos-desc {
+            color: #222;
+        }
+        .amigos-buscador {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            margin-bottom: 2rem;
+        }
+        .amigos-buscador input[type="text"] {
+            width: 80%;
+            padding: 0.7rem 1.2rem;
+            border: 2px solid #fff;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            background: #222;
+            color: #fff;
+            outline: none;
+            transition: width 0.4s, box-shadow 0.2s, border-color 0.2s, background 0.3s, color 0.3s;
+            box-shadow: none;
+        }
+        .amigos-buscador input[type="text"]:focus {
+            border-color: #ff0033;
+            box-shadow: 0 0 16px #ff0033;
+            background: #111;
+            color: #ff0033;
+        }
+        .theme-light .amigos-buscador input[type="text"] {
+            border: 2px solid #00b33c;
+            background: #fff;
+            color: #111;
+        }
+        .theme-light .amigos-buscador input[type="text"]:focus {
+            border-color: #00b33c;
+            box-shadow: 0 0 16px #00b33c;
+            background: #f3f6fa;
+            color: #00b33c;
+        }
+        .amigos-lista {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        .amigo-card {
+            display: flex;
+            align-items: center;
+            background: #23232a;
+            color: #fff;
+            border-radius: 16px;
+            box-shadow: 0 0 8px #ff003344;
+            padding: 0.9rem 1.2rem;
+            gap: 1.2rem;
+            transition: box-shadow 0.2s, border-color 0.2s, background 0.3s, color 0.3s;
+            position: relative;
+        }
+        .amigo-card img {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2.5px solid #000000;
+            background: #fff;
+            transition: border 0.3s, background 0.3s;
+        }
+        .theme-light .amigo-card {
+            background: #fff;
+            color: #111;
+            box-shadow: 0 0 8px #00b33c33;
+        }
+        .theme-light .amigo-card img {
+            border: 2.5px solid #00b33c;
+            background: #fff;
+        }
+        .amigo-info {
+            flex: 1;
+        }
+        .amigo-nombre {
+            font-weight: bold;
+            font-size: 1.15rem;
+        }
+        .amigo-usuario {
+            color: #ff0033;
+            font-size: 0.98rem;
+            transition: color 0.3s;
+        }
+        .theme-light .amigo-usuario {
+            color: #00b33c;
+        }
+        .amigo-btn {
+            background: #000;
+            color: #fff;
+            border: 2px solid #fff;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            padding: 0.5rem 1.3rem;
+            cursor: pointer;
+            transition: box-shadow 0.2s, border-color 0.2s, background 0.2s, color 0.2s;
+        }
+        .amigo-btn:hover {
+            box-shadow: 0 0 12px #ff0033;
+            border-color: #ff0033;
+            background: #23232a;
+            color: #ff0033;
+        }
+        .theme-light .amigo-btn {
+            background: #fff;
+            color: #00b33c;
+            border: 2px solid #00b33c;
+        }
+        .theme-light .amigo-btn:hover {
+            box-shadow: 0 0 12px #00b33c;
+            border-color: #00b33c;
+            background: #e6e6e6;
+            color: #111;
+        }
+        .amigo-amigo {
+            color: #00ff55;
+            font-weight: bold;
+            font-size: 1.08rem;
+            margin-left: 1rem;
+        }
+        .theme-light .amigo-amigo {
+            color: #00b33c;
+        }
+        @media (max-width: 700px) {
+            .amigos-container {
+                max-width: 98vw;
+                padding: 1.2rem 0.5rem;
+            }
+            .amigos-titulo {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <script>
+    // Aplica modo claro si corresponde
+    if (localStorage.getItem('tema') === 'claro') {
+        document.body.classList.add('theme-light');
+    }
+    </script>
+    <div class="amigos-container">
+        <div class="amigos-titulo">Añade amigos</div>
+        <div class="amigos-desc">Añade a tus amigos por su nombre de usuario</div>
+        <div class="amigos-buscador">
+            <input type="text" id="buscador-amigos" placeholder="Buscar usuario...">
+        </div>
+        <div class="amigos-lista" id="amigos-lista">
+            <!-- Perfiles falsos generados por JS -->
+        </div>
+    </div>
+    <script>
+    // Perfiles falsos
+    const perfiles = [
+        { nombre: "Ana Torres", usuario: "ana_torres", img: "https://randomuser.me/api/portraits/women/44.jpg" },
+        { nombre: "Carlos Ruiz", usuario: "carlitox", img: "https://randomuser.me/api/portraits/men/32.jpg" },
+        { nombre: "Lucía Gómez", usuario: "lucia.gm", img: "https://randomuser.me/api/portraits/women/68.jpg" },
+        { nombre: "Pedro Sánchez", usuario: "pedrosan", img: "https://randomuser.me/api/portraits/men/41.jpg" },
+        { nombre: "Valentina Ríos", usuario: "valen_rios", img: "https://randomuser.me/api/portraits/women/12.jpg" },
+        { nombre: "Juan Pablo", usuario: "jpablo", img: "https://randomuser.me/api/portraits/men/23.jpg" }
+    ];
+    let amigos = JSON.parse(localStorage.getItem('amigosGithub') || '[]');
+    const lista = document.getElementById('amigos-lista');
+    const buscador = document.getElementById('buscador-amigos');
+    function renderAmigos(filtro = "") {
+        lista.innerHTML = "";
+        perfiles.filter(p =>
+            p.nombre.toLowerCase().includes(filtro) ||
+            p.usuario.toLowerCase().includes(filtro)
+        ).forEach(p => {
+            const div = document.createElement('div');
+            div.className = 'amigo-card';
+            div.innerHTML = `
+                <img src="${p.img}" alt="${p.nombre}">
+                <div class="amigo-info">
+                    <div class="amigo-nombre">${p.nombre}</div>
+                    <div class="amigo-usuario">@${p.usuario}</div>
+                </div>
+                ${
+                    amigos.includes(p.usuario)
+                    ? `<span class="amigo-amigo">sois amigos en Beathub</span>`
+                    : `<button class="amigo-btn">Añadir</button>`
+                }
+            `;
+            if (!amigos.includes(p.usuario)) {
+                div.querySelector('.amigo-btn').onclick = function() {
+                    amigos.push(p.usuario);
+                    localStorage.setItem('amigosGithub', JSON.stringify(amigos));
+                    renderAmigos(buscador.value.trim().toLowerCase());
+                };
+            }
+            lista.appendChild(div);
+        });
+    }
+    buscador.addEventListener('input', function() {
+        renderAmigos(buscador.value.trim().toLowerCase());
+    });
+    renderAmigos();
+    </script>
+</body>
+</html>

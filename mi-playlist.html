@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Tu playlist</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #181818 60%, #23232a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            transition: background 0.3s;
+        }
+        .theme-light {
+            background: linear-gradient(135deg, #f3f6fa 60%, #fff 100%) !important;
+        }
+        .playlist-main-container {
+            max-width: 700px;
+            width: 100%;
+            margin: 3rem auto;
+            background: rgba(30,30,30,0.97);
+            border-radius: 32px;
+            box-shadow: 0 12px 48px #000a, 0 2px 16px #ff003344;
+            color: #fff;
+            padding: 2.8rem 2.2rem 2.2rem 2.2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            transition: background 0.3s, color 0.3s;
+        }
+        .theme-light .playlist-main-container {
+            background: #fff;
+            color: #111;
+            box-shadow: 0 8px 32px #00b33c33;
+        }
+        .playlist-titulo {
+            font-size: 2.7rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 0.7rem;
+            color: #fff;
+            text-shadow: 0 0 28px #ff0033, 0 0 60px #fff;
+            letter-spacing: 3px;
+            transition: color 0.3s, text-shadow 0.3s;
+        }
+        .theme-light .playlist-titulo {
+            color: #00b33c;
+            text-shadow: 0 0 24px #00b33c, 0 0 40px #fff;
+        }
+        .playlist-frase {
+            font-size: 1.3rem;
+            color: #bbb;
+            text-align: center;
+            margin-bottom: 2.2rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            transition: color 0.3s;
+        }
+        .theme-light .playlist-frase {
+            color: #222;
+        }
+        .playlist-lista-container {
+            width: 100%;
+            background: rgba(40,40,40,0.98);
+            border-radius: 22px;
+            box-shadow: 0 0 18px #ff003344;
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 2rem;
+            cursor: pointer;
+            transition: background 0.3s, box-shadow 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .playlist-lista-container:hover {
+            background: #23232a;
+            box-shadow: 0 0 32px #ff0033;
+        }
+        .theme-light .playlist-lista-container {
+            background: #f3f6fa;
+            box-shadow: 0 0 18px #00b33c33;
+        }
+        .theme-light .playlist-lista-container:hover {
+            background: #fff;
+            box-shadow: 0 0 32px #00b33c;
+        }
+        .playlist-lista-label {
+            font-size: 1.18rem;
+            font-weight: bold;
+            color: #ff0033;
+            letter-spacing: 0.04em;
+            transition: color 0.3s;
+        }
+        .theme-light .playlist-lista-label {
+            color: #00b33c;
+        }
+        .playlist-canciones-panel {
+            width: 100%;
+            background: rgba(20,20,20,0.97);
+            border-radius: 22px;
+            box-shadow: 0 0 18px #ff003344;
+            padding: 1.5rem 1.5rem 1.2rem 1.5rem;
+            margin-top: 1.2rem;
+            display: none;
+            flex-direction: column;
+            gap: 1.2rem;
+            animation: fadeIn 0.5s;
+        }
+        .playlist-canciones-panel.active {
+            display: flex;
+        }
+        .theme-light .playlist-canciones-panel {
+            background: #fff;
+            box-shadow: 0 0 18px #00b33c33;
+        }
+        .cancion-row {
+            display: flex;
+            align-items: center;
+            background: #23232a;
+            color: #fff;
+            border-radius: 14px;
+            box-shadow: 0 0 8px #ff003344;
+            padding: 0.8rem 1.2rem;
+            gap: 1.2rem;
+            position: relative;
+            transition: background 0.3s, color 0.3s;
+        }
+        .theme-light .cancion-row {
+            background: #f3f6fa;
+            color: #111;
+            box-shadow: 0 0 8px #00b33c33;
+        }
+        .cancion-img {
+            width: 56px;
+            height: 56px;
+            border-radius: 10px;
+            object-fit: cover;
+            box-shadow: 0 0 6px #0008;
+            border: 2px solid #ff0033;
+            background: #fff;
+            flex-shrink: 0;
+            transition: border 0.3s, background 0.3s;
+        }
+        .theme-light .cancion-img {
+            border: 2px solid #00b33c;
+            background: #fff;
+        }
+        .cancion-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+            min-width: 0;
+        }
+        .cancion-nombre {
+            font-size: 1.13rem;
+            font-weight: bold;
+            margin-bottom: 0.1rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .cancion-artista {
+            font-size: 1rem;
+            color: #ff0033;
+            transition: color 0.3s;
+        }
+        .theme-light .cancion-artista {
+            color: #00b33c;
+        }
+        .cancion-trash {
+            background: transparent;
+            border: none;
+            color: #bbb;
+            font-size: 0.7rem;
+            margin-left: auto;
+            cursor: pointer;
+            transition: color 0.2s, transform 0.2s;
+            display: flex;
+            align-items: center;
+            position: relative;
+            width: 22px;
+            height: 22px;
+            padding: 0;
+            min-width: 0;
+        }
+        .cancion-trash svg {
+            width: 12px;
+            height: 12px;
+        }
+        .cancion-trash:hover {
+            color: #ff0033;
+            transform: scale(1.2);
+        }
+        .theme-light .cancion-trash:hover {
+            color: #00b33c;
+        }
+        .mensaje-eliminar {
+            position: absolute;
+            left: 50%;
+            bottom: -2.1rem;
+            transform: translateX(-50%);
+            background: #ff0033;
+            color: #fff;
+            padding: 0.3rem 1.2rem;
+            border-radius: 0 18px 0 18px;
+            font-size: 0.98rem;
+            font-weight: bold;
+            box-shadow: 0 0 8px #ff003388;
+            opacity: 0;
+            animation: fadeInOut 2s forwards;
+            pointer-events: none;
+            z-index: 2;
+            text-align: center;
+        }
+        .theme-light .mensaje-eliminar {
+            background: #00b33c;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: translateX(-50%) translateY(10px);}
+            10% { opacity: 1; transform: translateX(-50%) translateY(0);}
+            90% { opacity: 1; transform: translateX(-50%) translateY(0);}
+            100% { opacity: 0; transform: translateX(-50%) translateY(-10px);}
+        }
+        @media (max-width: 800px) {
+            .playlist-main-container {
+                max-width: 98vw;
+                padding: 1.2rem 0.5rem;
+            }
+            .cancion-img {
+                width: 40px;
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <script>
+    // Aplica modo claro si corresponde
+    if (localStorage.getItem('tema') === 'claro') {
+        document.body.classList.add('theme-light');
+    }
+    </script>
+    <div class="playlist-main-container">
+        <div class="playlist-titulo">Tu playlist</div>
+        <div class="playlist-frase">Empieza a escuchar</div>
+        <div class="playlist-lista-container" id="playlist-lista-container">
+            <span class="playlist-lista-label">Ver canciones agregadas</span>
+        </div>
+        <div class="playlist-canciones-panel" id="playlist-canciones-panel"></div>
+    </div>
+    <script>
+    function getPlaylist() {
+        return JSON.parse(localStorage.getItem('miPlaylist') || '[]');
+    }
+    function setPlaylist(arr) {
+        localStorage.setItem('miPlaylist', JSON.stringify(arr));
+    }
+    const listaContainer = document.getElementById('playlist-lista-container');
+    const cancionesPanel = document.getElementById('playlist-canciones-panel');
+    let playlist = getPlaylist();
+
+    function renderCanciones() {
+        cancionesPanel.innerHTML = '';
+        if (playlist.length === 0) {
+            cancionesPanel.innerHTML = '<div style="text-align:center;color:#bbb;font-size:1.1rem;">No has agregado canciones aún.</div>';
+            return;
+        }
+        playlist.forEach((c, idx) => {
+            const row = document.createElement('div');
+            row.className = 'cancion-row';
+            row.innerHTML = `
+                <img src="${c.img}" alt="${c.nombre}" class="cancion-img">
+                <div class="cancion-info">
+                    <div class="cancion-nombre">${c.nombre}</div>
+                    <div class="cancion-artista">${c.artista}</div>
+                </div>
+                <button class="cancion-trash" title="Eliminar">
+                    <svg viewBox="0 0 24 24" fill="none" style="display:block;">
+                        <path d="M9 3h6v2H9V3zm-2 2V3a2 2 0 012-2h6a2 2 0 012 2v2h5v2H2V5h5zm1 4v10a2 2 0 002 2h6a2 2 0 002-2V9H8zm2 2h2v8h-2v-8z" fill="currentColor"/>
+                    </svg>
+                </button>
+            `;
+            const trashBtn = row.querySelector('.cancion-trash');
+            trashBtn.onmouseenter = function() {
+                if (!row.querySelector('.mensaje-eliminar')) {
+                    const msg = document.createElement('div');
+                    msg.className = 'mensaje-eliminar';
+                    msg.textContent = 'Eliminar de la playlist';
+                    row.appendChild(msg);
+                    setTimeout(() => {
+                        msg.remove();
+                    }, 2000);
+                }
+            };
+            trashBtn.onclick = function() {
+                playlist.splice(idx, 1);
+                setPlaylist(playlist);
+                renderCanciones();
+            };
+            cancionesPanel.appendChild(row);
+        });
+    }
+
+    listaContainer.onclick = function() {
+        cancionesPanel.classList.toggle('active');
+    };
+
+    // Sincroniza con playlist.html
+    window.addEventListener('storage', function(e) {
+        if (e.key === 'miPlaylist') {
+            playlist = getPlaylist();
+            renderCanciones();
+        }
+    });
+
+    playlist = getPlaylist();
+    renderCanciones();
+    </script>
+</body>
+</html>

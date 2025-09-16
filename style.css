@@ -1,0 +1,380 @@
+/* Neon Music Theme - Juvenil */
+body {
+    background-color: #000 !important;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    font-weight: 700;
+    color: #fff !important;
+}
+.neon, h1, h2, h3 {
+    color: #fff !important;
+    text-shadow: none;
+}
+.container {
+    background: #111 !important;
+    border: 2px solid #fff;
+    max-width: 400px;
+    margin: 60px auto;
+    box-shadow: 0 0 20px #ff003344;
+    padding: 2.5rem 2rem 2rem 2rem;
+    margin-left: 130px;
+    color: #fff !important;
+}
+input, select, button {
+    width: 100%;
+    padding: 0.7rem;
+    margin: 0.7rem 0;
+    border: 1.5px solid #fff;
+    border-radius: 8px;
+    font-size: 1rem;
+    background: #000 !important;
+    color: #fff !important;
+    box-shadow: none;
+    outline: none;
+    transition: box-shadow 0.2s, border-color 0.2s;
+    font-weight: 700;
+}
+input:focus, select:focus, button:focus {
+    border-color: #ff0033;
+    box-shadow: 0 0 8px #ff0033cc;
+}
+button {
+    background: #000 !important;
+    color: #fff !important;
+    border: 2px solid #fff !important;
+    font-weight: bold;
+    cursor: pointer;
+    text-shadow: none;
+    transition: box-shadow 0.2s, border-color 0.2s, background 0.2s;
+}
+button:hover {
+    box-shadow: 0 0 16px #ff0033, 0 0 8px #ff0033;
+    border-color: #ff0033 !important;
+    background: #111 !important;
+}
+/* Tema claro: blanco, negros, gris y verde */
+.theme-light {
+    background: #fdf8f8 !important;
+    color: #0a0a0a !important;
+}
+.theme-light .container {
+    background: #a5a5a7 !important; /* gris nube */
+    box-shadow: 0 0 24px #00b33caa, 0 0 48px #00b33c33;
+    color: #fff !important;
+    border: 4px solid #e0e0e0 !important;
+}
+.theme-light input, .theme-light select {
+    background: #fff !important;
+    color: #222 !important;
+    box-shadow: 0 0 8px #00b33caa;
+    border: 1.5px solid #e0e0e0;
+}
+.theme-light input:focus, .theme-light select:focus {
+    box-shadow: 0 0 16px #00b33ccc;
+    border-color: #00b33c;
+}
+.theme-light button {
+    background: #000 !important;
+    color: #fff !important;
+    border: 2px solid #000 !important;
+    text-shadow: none !important;
+    transition: box-shadow 0.2s, border-color 0.2s, background 0.2s;
+}
+.theme-light button:hover {
+    box-shadow: 0 0 16px #00b33c, 0 0 8px #00b33c;
+    border-color: #00b33c !important;
+    background: #111 !important;
+}
+.theme-light .neon,
+.theme-light h1,
+.theme-light h2,
+.theme-light h3 {
+    font-weight: 900 !important;
+    color: #111 !important;
+    text-shadow: 0 0 8px #00b33c, 0 0 16px #00b33c;
+    border-bottom: 2px solid #00b33c;
+    border-radius: 2px;
+    padding-bottom: 2px;
+}
+.theme-light .song-card,
+.theme-light .tarjeta-musical {
+    background: #f3f6fa !important;
+    color: #111 !important;
+    border: 1.5px solid #e0e0e0;
+    box-shadow: 0 0 12px #00b33c33;
+}
+.theme-light .song-title,
+.theme-light .nombre-cancion {
+    color: #111 !important;
+    text-shadow: 0 0 8px #00b33c;
+}
+.theme-light .song-artist,
+.theme-light .artista {
+    color: #00b33c !important;
+}
+.theme-light .song-year {
+    color: #111 !important;
+    opacity: 0.7;
+}
+.theme-light .sidebar {
+    background: #fff !important;
+    box-shadow: 2px 0 12px #00b33c33;
+}
+.theme-light .perfil-btn {
+    background: #000 !important;
+    color: #fff !important;
+    border: 2px solid #000 !important;
+    box-shadow: none;
+}
+.theme-light .perfil-btn:hover {
+    box-shadow: 0 0 16px #00b33c, 0 0 8px #00b33c;
+    border-color: #00b33c !important;
+    background: #111 !important;
+}
+.theme-light #perfil-form label {
+    color: #111 !important;
+}
+
+/* Sidebar animada y flecha */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 110px;
+    height: 100vh;
+    background: #000 !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 40px;
+    z-index: 10;
+    box-shadow: 2px 0 12px #ff003344;
+    transition: left 0.4s cubic-bezier(.77,0,.18,1), box-shadow 0.2s;
+}
+.sidebar-collapsed {
+    left: -110px !important;
+    box-shadow: none !important;
+}
+.sidebar-toggle {
+    position: fixed;
+    top: 50%;
+    left: 110px;
+    transform: translateY(-50%);
+    z-index: 20;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    outline: none;
+    transition: left 0.4s cubic-bezier(.77,0,.18,1);
+}
+.sidebar-collapsed ~ .sidebar-toggle {
+    left: 0;
+}
+.sidebar-toggle .arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    color: #fff;
+    background: #000;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    box-shadow: 0 0 0 #00b33c;
+    border: 2px solid #fff;
+    transition: box-shadow 0.2s, border-color 0.2s, background 0.2s, color 0.2s, transform 0.4s cubic-bezier(.77,0,.18,1);
+}
+.sidebar-toggle .arrow:hover {
+    box-shadow: 0 0 16px #00b33c, 0 0 8px #00b33c;
+    border-color: #00b33c;
+    color: #00b33c;
+    background: #111;
+}
+
+/* Buscador animado en explorar */
+.buscador-animado {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+.buscador-animado input[type="text"] {
+    width: 220px;
+    padding: 0.7rem 1.2rem;
+    border: 2px solid #fff;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    background: #000;
+    color: #fff;
+    outline: none;
+    transition: width 0.4s cubic-bezier(.77,0,.18,1), box-shadow 0.2s, border-color 0.2s;
+    box-shadow: none;
+}
+.buscador-animado input[type="text"].activo,
+.buscador-animado input[type="text"]:focus {
+    width: 350px;
+    border-color: #00b33c;
+    box-shadow: 0 0 16px #00b33c, 0 0 8px #00b33c;
+    background: #111;
+    color: #00b33c;
+}
+
+/* Títulos de géneros musicales en explorar */
+.genero-titulo {
+    color: #111 !important;
+    font-weight: bold;
+    /* Si quieres borde/luz verde en modo claro, puedes añadir: */
+    /* text-shadow: 0 0 8px #00b33c, 0 0 16px #00b33c; */
+}
+
+/* Animación para tarjetas musicales al filtrar */
+.tarjeta-musical {
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 0.35s, transform 0.35s;
+}
+.tarjeta-musical.oculta {
+    opacity: 0;
+    transform: scale(0.85);
+    pointer-events: none;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 110px;
+    height: 100vh;
+    background: #000 !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 40px;
+    z-index: 10;
+    box-shadow: 2px 0 12px #ff003344;
+}
+.perfil-btn {
+    width: 80px;
+    padding: 12px 0;
+    background: #000 !important;
+    color: #fff !important;
+    border: 2px solid #fff !important;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 20px;
+    box-shadow: none;
+    transition: box-shadow 0.2s, border-color 0.2s, background 0.2s;
+}
+.perfil-btn:hover {
+    box-shadow: 0 0 16px #ff0033, 0 0 8px #ff0033;
+    border-color: #ff0033 !important;
+    background: #111 !important;
+}
+.perfil-container {
+    max-width: 400px;
+    margin: 60px auto;
+    background: #111 !important;
+    color: #fff !important;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 0 24px #ff003344;
+    text-align: center;
+}
+.foto-perfil {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 1.2rem;
+}
+.foto-perfil img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #0a0a0a;
+    margin-bottom: 0.8rem;
+    background: #fff;
+}
+.foto-perfil input[type="file"] {
+    margin-bottom: 1rem;
+}
+#perfil-form label {
+    font-weight: bold;
+    margin-top: 0.7rem;
+    color: #fff !important;
+}
+#perfil-form input[type="text"],
+#perfil-form input[type="date"],
+#perfil-form textarea {
+    width: 100%;
+    padding: 0.6rem;
+    margin: 0.4rem 0 1rem 0;
+    border: 1.5px solid #f30b0b;
+    border-radius: 8px;
+    font-size: 1rem;
+    background: #0505059d;
+    color: #fff;
+    font-weight: 700;
+}
+#perfil-form button {
+    background: linear-gradient(90deg, #df0a1c 70%, #ad3abd 100%);
+    color: #fdfcfc;
+    border: #ff0033;
+    border-radius: 8px;
+    font-weight: bold;
+    padding: 0.7rem 0;
+    width: 100%;
+    margin-top: 1rem;
+    cursor: pointer;
+    box-shadow: 0 0 8px #ee0e1999;
+    transition: background 0.2s;
+}
+button,
+.perfil-btn,
+.chat-btn,
+.chat-option-btn,
+.add-option-btn,
+.playlist-option-btn,
+.add-playlist-btn,
+.send-btn,
+.volver-btn,
+.amigo-btn {
+    /* ...existing code... */
+    border-radius: 0 18px 0 18px !important; /* Punta aguda */
+}
+.mensaje-bienvenida {
+    position: fixed;
+    top: 2.2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #23232a;
+    color: #fff;
+    padding: 0.7rem 2.2rem;
+    border-radius: 0 18px 0 18px;
+    font-size: 1.08rem;
+    font-weight: 600;
+    box-shadow: 0 4px 16px #0006;
+    opacity: 0;
+    z-index: 100;
+    animation: fadeInOutBienvenida 4s forwards;
+    pointer-events: none;
+    text-align: center;
+    min-width: 280px;
+    max-width: 90vw;
+}
+.theme-light .mensaje-bienvenida {
+    background: #f3f6fa;
+    color: #00b33c;
+    box-shadow: 0 4px 16px #00b33c33;
+}
+@keyframes fadeInOutBienvenida {
+    0% { opacity: 0; transform: translateX(-50%) translateY(-10px);}
+    10% { opacity: 1; transform: translateX(-50%) translateY(0);}
+    90% { opacity: 1; transform: translateX(-50%) translateY(0);}
+    100% { opacity: 0; transform: translateX(-50%) translateY(-10px);}
+}
+
+

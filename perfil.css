@@ -1,0 +1,90 @@
+/* Estilos específicos para perfil.html */
+.perfil-container {
+    padding-top: 2rem;
+}
+.perfil-container h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.perfil-container form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.perfil-container input,
+.perfil-container textarea,
+.perfil-container select {
+    width: 100%;
+    margin-bottom: 1rem;
+}
+.perfil-container button {
+    margin-top: 1rem;
+}
+.foto-perfil {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    cursor: pointer;
+    border: 3px solid #00b33c;
+    box-shadow: 0 0 15px #00b33c;
+    transition: transform 0.3s;
+}
+.foto-perfil:hover {
+    transform: scale(1.05);
+}
+.foto-perfil img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.foto-perfil input[type="file"] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+label {
+    align-self: flex-start;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+textarea {
+    resize: none;
+    height: 90px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+.theme-light .perfil-container {
+    background: #f3f6fa;
+    color: #111;
+    box-shadow: 0 8px 32px #00b33c33;
+}
+.theme-light .perfil-container h2 {
+    color: #00b33c;
+}
+.theme-light .perfil-container input,
+.theme-light .perfil-container textarea {
+    background: #e6e6e6;
+    border-color: #00b33c;
+    color: #111;
+}
+.theme-light .perfil-container input:focus,
+.theme-light .perfil-container textarea:focus {
+    box-shadow: 0 0 12px #00b33c;
+}
+.theme-light .perfil-container button {
+    background: #00b33c;
+    color: #fff;
+    border: 2px solid #00b33c;
+    box-shadow: 0 2px 8px #00b33c44;
+}
+.theme-light .perfil-container button:hover {
+    box-shadow: 0 0 12px #00b33c, 0 0 8px #00b33c;
+    background: #008f2a;
+    border-color: #008f2a;
+}

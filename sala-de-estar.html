@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sala de estar</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            position: relative;
+            min-height: 100vh;
+            background: #000;
+            /* Fondo collage artistas */
+            background-image:
+                linear-gradient(rgba(0,0,0,0.78), rgba(0,0,0,0.78)),
+                url('https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/commons/0/0a/Britney_Spears_2018.png&h=400'),
+                url('https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/commons/6/6e/The_Weeknd_in_2018.png&h=400'),
+                url('https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/commons/9/9b/Karol_G_2019.png&h=400'),
+                url('https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/commons/8/8e/Blessd_2022.png&h=400'),
+                url('https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/commons/2/2c/Guns_N%27_Roses_2017.png&h=400');
+            background-size: cover, 22vw, 22vw, 22vw, 22vw, 22vw;
+            background-position: center, 0% 100%, 20% 0%, 40% 100%, 60% 0%, 80% 100%;
+            background-repeat: no-repeat;
+        }
+        .theme-light {
+            background: #fff;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.85)),
+                url('https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/commons/0/0a/Britney_Spears_2018.png&h=400'),
+                url('https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/commons/6/6e/The_Weeknd_in_2018.png&h=400'),
+                url('https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/commons/9/9b/Karol_G_2019.png&h=400'),
+                url('https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/commons/8/8e/Blessd_2022.png&h=400'),
+                url('https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/commons/2/2c/Guns_N%27_Roses_2017.png&h=400');
+            background-size: cover, 22vw, 22vw, 22vw, 22vw, 22vw;
+            background-position: center, 0% 100%, 20% 0%, 40% 100%, 60% 0%, 80% 100%;
+            background-repeat: no-repeat;
+        }
+        .sala-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2.5rem 1rem 2rem 1rem;
+            background: rgba(0,0,0,0.65);
+            border-radius: 18px;
+            margin-top: 2.5rem;
+            box-shadow: 0 0 32px #ff003355;
+        }
+        .theme-light .sala-container {
+            background: rgba(255,255,255,0.85);
+            box-shadow: 0 0 32px #00b33c55;
+        }
+        .sala-titulo {
+            text-align: center;
+            font-size: 2.6rem;
+            margin-bottom: 0.7rem;
+            color: #fff;
+            text-shadow: 0 0 16px #ff0033, 0 0 32px #fff;
+            letter-spacing: 2px;
+        }
+        .theme-light .sala-titulo {
+            color: #111;
+            text-shadow: 0 0 16px #00b33c, 0 0 32px #fff;
+        }
+        .sala-subtitulo {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 2.2rem;
+            color: #fff;
+        }
+        .theme-light .sala-subtitulo {
+            color: #222;
+        }
+        .playlists-row {
+            display: flex;
+            gap: 1.2rem;
+            overflow-x: auto;
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .playlist-card {
+            min-width: 170px;
+            max-width: 200px;
+            background: #181818;
+            border-radius: 14px;
+            box-shadow: 0 0 12px #ff003355;
+            color: #fff;
+            text-align: center;
+            padding: 1.1rem 1rem 1rem 1rem;
+            cursor: pointer;
+            transition: box-shadow 0.2s, border 0.2s, background 0.2s;
+            border: 2px solid #fff;
+            position: relative;
+        }
+        .playlist-card:hover {
+            box-shadow: 0 0 24px #ff0033, 0 0 8px #ff0033;
+            border-color: #ff0033;
+            background: #222;
+        }
+        .theme-light .playlist-card {
+            background: #e6e6e6;
+            color: #111;
+            border: 2px solid #00b33c;
+            box-shadow: 0 0 12px #00b33c55;
+        }
+        .theme-light .playlist-card:hover {
+            box-shadow: 0 0 24px #00b33c, 0 0 8px #00b33c;
+            border-color: #00b33c;
+            background: #fff;
+        }
+        .playlist-card .playlist-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        .playlist-card .playlist-count {
+            font-size: 0.95rem;
+            color: #aaa;
+        }
+        .add-playlist-btn {
+            min-width: 170px;
+            max-width: 200px;
+            background: #000;
+            color: #fff;
+            border: 2px dashed #fff;
+            border-radius: 14px;
+            font-size: 2.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: box-shadow 0.2s, border-color 0.2s, background 0.2s;
+        }
+        .add-playlist-btn:hover {
+            box-shadow: 0 0 24px #ff0033, 0 0 8px #ff0033;
+            border-color: #ff0033;
+            background: #222;
+        }
+        .theme-light .add-playlist-btn {
+            background: #fff;
+            color: #111;
+            border: 2px dashed #00b33c;
+        }
+        .theme-light .add-playlist-btn:hover {
+            box-shadow: 0 0 24px #00b33c, 0 0 8px #00b33c;
+            border-color: #00b33c;
+            background: #e6e6e6;
+        }
+        .playlist-panel {
+            background: rgba(0,0,0,0.85);
+            border-radius: 14px;
+            padding: 1.5rem 1rem;
+            margin-bottom: 2rem;
+            color: #fff;
+            box-shadow: 0 0 16px #ff003355;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        .playlist-panel.active {
+            display: block;
+        }
+        .theme-light .playlist-panel {
+            background: rgba(255,255,255,0.97);
+            color: #111;
+            box-shadow: 0 0 16px #00b33c55;
+        }
+        .playlist-panel .close-panel {
+            position: absolute;
+            right: 1.5rem;
+            top: 1.5rem;
+            font-size: 1.5rem;
+            color: #fff;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+        }
+        .theme-light .playlist-panel .close-panel {
+            color: #111;
+        }
+        .playlist-search {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            margin-bottom: 1.2rem;
+        }
+        .playlist-search input[type="text"] {
+            flex: 1;
+            padding: 0.6rem 1rem;
+            border-radius: 30px;
+            border: 2px solid #fff;
+            font-size: 1rem;
+            background: #181818;
+            color: #fff;
+            outline: none;
+            transition: box-shadow 0.2s, border-color 0.2s;
+        }
+        .playlist-search input[type="text"]:focus {
+            border-color: #ff0033;
+            box-shadow: 0 0 12px #ff0033;
+        }
+        .theme-light .playlist-search input[type="text"] {
+            background: #fff;
+            color: #111;
+            border: 2px solid #00b33c;
+        }
+        .theme-light .playlist-search input[type="text"]:focus {
+            border-color: #00b33c;
+            box-shadow: 0 0 12px #00b33c;
+        }
+        .search-result {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #222;
+            color: #fff;
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            margin-bottom: 0.5rem;
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+            transition: opacity 0.3s, transform 0.3s;
+        }
+        .search-result.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        .theme-light .search-result {
+            background: #e6e6e6;
+            color: #111;
+        }
+        .add-song-btn {
+            font-size: 1.5rem;
+            background: transparent;
+            border: none;
+            color: #ff0033;
+            cursor: pointer;
+            transition: color 0.2s, text-shadow 0.2s;
+        }
+        .add-song-btn:hover {
+            color: #fff;
+            text-shadow: 0 0 8px #ff0033, 0 0 16px #ff0033;
+        }
+        .theme-light .add-song-btn {
+            color: #00b33c;
+        }
+        .theme-light .add-song-btn:hover {
+            color: #111;
+            text-shadow: 0 0 8px #00b33c, 0 0 16px #00b33c;
+        }
+        .playlist-songs {
+            margin-top: 1.2rem;
+        }
+        .playlist-song {
+            background: #181818;
+            color: #fff;
+            border-radius: 8px;
+            padding: 0.4rem 1rem;
+            margin-bottom: 0.4rem;
+            font-size: 1rem;
+        }
+        .theme-light .playlist-song {
+            background: #e6e6e6;
+            color: #111;
+        }
+        .chat-section {
+            margin-top: 2.5rem;
+            text-align: center;
+        }
+        .chat-btn {
+            background: #000;
+            color: #fff;
+            border: 2px solid #fff;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            padding: 0.8rem 2.5rem;
+            cursor: pointer;
+            margin-bottom: 0.7rem;
+            transition: box-shadow 0.2s, border-color 0.2s, background 0.2s;
+        }
+        .chat-btn:hover {
+            box-shadow: 0 0 16px #ff0033, 0 0 8px #ff0033;
+            border-color: #ff0033;
+            background: #222;
+        }
+        .theme-light .chat-btn {
+            background: #000;
+            color: #fff;
+            border: 2px solid #00b33c;
+        }
+        .theme-light .chat-btn:hover {
+            box-shadow: 0 0 16px #00b33c, 0 0 8px #00b33c;
+            border-color: #00b33c;
+            background: #e6e6e6;
+            color: #111;
+        }
+        .chat-desc {
+            color: #fff;
+            margin-bottom: 1.2rem;
+        }
+        .theme-light .chat-desc {
+            color: #111;
+        }
+        .chat-options {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.7rem;
+            margin-top: 1rem;
+            animation: fadeIn 0.4s;
+        }
+        .chat-options.active {
+            display: flex;
+        }
+        .chat-option-btn {
+            background: #000;
+            color: #fff;
+            border: 2px solid #fff;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            padding: 0.6rem 2rem;
+            cursor: pointer;
+            transition: box-shadow 0.2s, border-color 0.2s, background 0.2s;
+        }
+        .chat-option-btn:hover {
+            box-shadow: 0 0 16px #ff0033, 0 0 8px #ff0033;
+            border-color: #ff0033;
+            background: #222;
+        }
+        .theme-light .chat-option-btn {
+            background: #000;
+            color: #fff;
+            border: 2px solid #00b33c;
+        }
+        .theme-light .chat-option-btn:hover {
+            box-shadow: 0 0 16px #00b33c, 0 0 8px #00b33c;
+            border-color: #00b33c;
+            background: #e6e6e6;
+            color: #111;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+    </style>
+</head>
+<body>
+    <div class="sala-container">
+        <div class="sala-titulo">Sala de estar</div>
+        <div class="sala-subtitulo">Tus playlists, chat y amigos en un solo lugar</div>
+        <div class="playlists-row" id="playlists-row">
+            <!-- Playlists y botón de añadir se generan por JS -->
+        </div>
+        <!-- Elimina el botón que estaba arriba, solo deja los dos botones de abajo -->
+        <div style="display: flex; gap: 1.2rem; justify-content: center; margin-bottom: 2.5rem;">
+            <button class="add-option-btn" style="border-radius: 0 18px 0 18px;" onclick="window.location.href='playlist.html'">Crear playlist</button>
+            <button class="add-option-btn" style="border-radius: 0 18px 0 18px;" onclick="window.location.href='mi-playlist.html'">Mi playlist</button>
+        </div>
+        <div id="playlist-panel" class="playlist-panel"></div>
+        <div class="chat-section">
+            <button class="chat-btn" id="chat-btn">Chat</button>
+            <div class="chat-desc">Bienvenido al chat, conversa con tus amigos, comparte playlist y mucho más.</div>
+            <div class="chat-options" id="chat-options">
+                <button class="chat-option-btn" id="btn-amigos">Añadir amigos</button>
+                <button class="chat-option-btn" id="btn-chatear">Chatear con amigos</button>
+                <!-- <button class="chat-option-btn">Compartir playlist</button> -->
+            </div>
+        </div>
+    </div>
+    <script src="java/main.js"></script>
+    <script>
+    // Modo claro si el usuario lo eligió
+    if (localStorage.getItem('tema') === 'claro') {
+        document.body.classList.add('theme-light');
+    }
+
+    // Playlists
+    const playlistsRow = document.getElementById('playlists-row');
+    const playlistPanel = document.getElementById('playlist-panel');
+    let playlists = JSON.parse(localStorage.getItem('playlists') || '[]');
+    function renderPlaylists() {
+        playlistsRow.innerHTML = '';
+        playlists.forEach((pl, idx) => {
+            const card = document.createElement('div');
+            card.className = 'playlist-card';
+            card.innerHTML = `
+                <div class="playlist-title">${pl.nombre}</div>
+                <div class="playlist-count">${pl.canciones.length} canciones</div>
+            `;
+            card.onclick = () => openPlaylist(idx);
+            playlistsRow.appendChild(card);
+        });
+        if (playlists.length < 10) {
+            const addBtn = document.createElement('div');
+            addBtn.className = 'add-playlist-btn';
+            addBtn.innerHTML = '+';
+            addBtn.onclick = () => {
+                const nombre = prompt('Nombre de la playlist:');
+                if (nombre && nombre.trim().length > 0 && playlists.length < 10) {
+                    playlists.push({ nombre: nombre.trim(), canciones: [] });
+                    localStorage.setItem('playlists', JSON.stringify(playlists));
+                    renderPlaylists();
+                }
+            };
+            playlistsRow.appendChild(addBtn);
+        }
+    }
+    renderPlaylists();
+
+    // Playlist panel
+    function openPlaylist(idx) {
+        const pl = playlists[idx];
+        playlistPanel.innerHTML = `
+            <button class="close-panel" onclick="document.getElementById('playlist-panel').classList.remove('active')">&times;</button>
+            <h3 style="margin-bottom:1rem;">${pl.nombre}</h3>
+            <div class="playlist-search">
+                <input type="text" id="playlist-search-input" placeholder="Buscar canción o artista...">
+            </div>
+            <div id="search-result"></div>
+            <div class="playlist-songs" id="playlist-songs"></div>
+        `;
+        playlistPanel.classList.add('active');
+        renderPlaylistSongs(idx);
+
+        // Buscador de canciones (simulado)
+        const canciones = [
+            { nombre: 'Blinding Lights', artista: 'The Weeknd' },
+            { nombre: 'Tusa', artista: 'Karol G & Nicki Minaj' },
+            { nombre: 'Levitating', artista: 'Dua Lipa' },
+            { nombre: 'Goosebumps', artista: 'Travis Scott' },
+            { nombre: 'Rap God', artista: 'Eminem' },
+            { nombre: 'Animals', artista: 'Martin Garrix' },
+            { nombre: 'DNA.', artista: 'Kendrick Lamar' },
+            { nombre: 'Saint-Tropez', artista: 'Post Malone' },
+            { nombre: 'Summer', artista: 'Calvin Harris' },
+            { nombre: 'Yo Perreo Sola', artista: 'Bad Bunny' }
+        ];
+        const searchInput = document.getElementById('playlist-search-input');
+        const searchResult = document.getElementById('search-result');
+        searchInput.addEventListener('input', function() {
+            const val = searchInput.value.trim().toLowerCase();
+            searchResult.innerHTML = '';
+            if (val.length === 0) return;
+            const found = canciones.filter(c => c.nombre.toLowerCase().includes(val) || c.artista.toLowerCase().includes(val));
+            found.forEach(c => {
+                const div = document.createElement('div');
+                div.className = 'search-result visible';
+                div.innerHTML = `
+                    <span>${c.nombre} - ${c.artista}</span>
+                    <button class="add-song-btn" title="Agregar">+</button>
+                `;
+                div.querySelector('.add-song-btn').onclick = () => {
+                    if (!pl.canciones.find(x => x.nombre === c.nombre && x.artista === c.artista)) {
+                        pl.canciones.push(c);
+                        localStorage.setItem('playlists', JSON.stringify(playlists));
+                        renderPlaylistSongs(idx);
+                    }
+                };
+                searchResult.appendChild(div);
+            });
+        });
+    }
+    function renderPlaylistSongs(idx) {
+        const pl = playlists[idx];
+        const cont = document.getElementById('playlist-songs');
+        if (!cont) return;
+        cont.innerHTML = '';
+        pl.canciones.forEach(c => {
+            const div = document.createElement('div');
+            div.className = 'playlist-song';
+            div.textContent = `${c.nombre} - ${c.artista}`;
+            cont.appendChild(div);
+        });
+    }
+
+    // Redirección a añade-amigos.html
+    document.getElementById('btn-amigos').onclick = function() {
+        window.location.href = 'añade-amigos.html';
+    };
+
+    // Redirección a chat_amigos.html solo en modo claro
+    document.getElementById('btn-chatear').onclick = function() {
+        window.location.href = 'chat_amigos.html';
+    };
+
+    // Chat desplegable
+    const chatBtn = document.getElementById('chat-btn');
+    const chatOptions = document.getElementById('chat-options');
+    chatBtn.onclick = () => {
+        chatOptions.classList.toggle('active');
+    };
+    </script>
+</body>
+</html>
+</html>

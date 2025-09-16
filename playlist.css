@@ -1,0 +1,100 @@
+/* Estilos específicos para la página de "Playlist" */
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.playlist-container {
+    max-width: 700px;
+    width: 100%;
+    margin: 3rem auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.playlist-titulo {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.playlist-subtitulo {
+    font-size: 1.2rem;
+    color: #bbb;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.theme-light .playlist-subtitulo {
+    color: #555;
+}
+
+.tarjetas-musicales {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    width: 100%;
+}
+
+.tarjeta-musical {
+    min-width: 180px;
+    max-width: 180px;
+    background: #111;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px #0003;
+    transition: transform 0.2s;
+    text-align: center;
+}
+
+.theme-light .tarjeta-musical {
+    background: #e9e9e9;
+    box-shadow: 0 4px 16px #00b33c11;
+}
+
+.tarjeta-musical:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 20px #ff003344;
+}
+
+.tarjeta-musical img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.info-musical {
+    padding: 1rem;
+}
+
+.nombre-cancion {
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.artista-cancion {
+    font-size: 0.9rem;
+    color: #bbb;
+}
+
+.theme-light .artista-cancion {
+    color: #555;
+}
+
+.agregar-btn {
+    width: 100%;
+    border-radius: 0 0 10px 10px;
+    font-size: 1rem;
+}
+
+.agregar-btn:disabled {
+    background: #555;
+    color: #aaa;
+    border-color: #555;
+    cursor: not-allowed;
+    box-shadow: none;
+}

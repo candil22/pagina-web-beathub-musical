@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Chat Amigos</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background: #fff;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            transition: background 0.3s;
+        }
+        .theme-dark {
+            background: #020202 !important;
+        }
+        .chat-container {
+            max-width: 540px;
+            margin: 3rem auto;
+            background: #f3f6fa;
+            border-radius: 22px;
+            box-shadow: 0 8px 32px #0002;
+            padding: 2.2rem 1.5rem 1.5rem 1.5rem;
+            transition: background 0.3s, color 0.3s;
+        }
+        .theme-dark .chat-container {
+            background: #23232a;
+            color: #fff;
+            box-shadow: 0 8px 32px #000a;
+        }
+        .amigos-titulo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #00b33c;
+            margin-bottom: 0.5rem;
+            text-align: center;
+            letter-spacing: 0.04em;
+            transition: color 0.3s;
+        }
+        .theme-dark .amigos-titulo {
+            color: #ff0033;
+        }
+        .amigos-desc {
+            font-size: 1.08rem;
+            color: #888;
+            text-align: center;
+            margin-bottom: 1.3rem;
+            transition: color 0.3s;
+        }
+        .theme-dark .amigos-desc {
+            color: #ccc;
+        }
+        .amigos-lista {
+            display: flex;
+            flex-direction: column;
+            gap: 1.3rem;
+            margin-bottom: 2rem;
+        }
+        .amigo-card {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            color: #111;
+            border-radius: 16px;
+            box-shadow: 0 0 8px #00b33c33;
+            padding: 0.9rem 1.2rem;
+            gap: 1.2rem;
+            cursor: pointer;
+            border: 2px solid #00b33c;
+            transition: box-shadow 0.2s, border-color 0.2s, background 0.2s, color 0.3s;
+        }
+        .amigo-card:hover {
+            box-shadow: 0 0 16px #00b33c, 0 0 8px #00b33c;
+            border-color: #00b33c;
+            background: #e6e6e6;
+        }
+        .theme-dark .amigo-card {
+            background: #23232a;
+            color: #fff;
+            border: 2px solid #ff0033;
+            box-shadow: 0 0 8px #ff003344;
+        }
+        .theme-dark .amigo-card:hover {
+            box-shadow: 0 0 16px #ff0033, 0 0 8px #ff0033;
+            border-color: #ff0033;
+            background: #181818;
+        }
+        .amigo-card img {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #00b33c;
+            background: #fff;
+            transition: border 0.3s, background 0.3s;
+        }
+        .theme-dark .amigo-card img {
+            border: 2px solid #ff0033;
+            background: #23232a;
+        }
+        .amigo-info {
+            flex: 1;
+        }
+        .amigo-nombre {
+            font-weight: bold;
+            font-size: 1.13rem;
+        }
+        .amigo-usuario {
+            color: #00b33c;
+            font-size: 0.97rem;
+            transition: color 0.3s;
+        }
+        .theme-dark .amigo-usuario {
+            color: #ff0033;
+        }
+        .chat-panel {
+            background: #ddece3;
+            border-radius: 18px;
+            box-shadow: 0 0 12px #444b4633;
+            padding: 0;
+            margin-top: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            min-height: 480px;
+            height: 480px;
+            position: relative;
+            transition: background 0.3s, color 0.3s;
+        }
+        .theme-dark .chat-panel {
+            background: #121312;
+            box-shadow: 0 0 12px #ff003344;
+            color: #fff;
+        }
+        .chat-header {
+            font-size: 1.13rem;
+            font-weight: bold;
+            color: #00b33c;
+            background: #d1f7c4;
+            border-top-left-radius: 18px;
+            border-top-right-radius: 18px;
+            padding: 1rem 1.2rem;
+            margin-bottom: 0;
+            border-bottom: 1px solid #bdbdbd;
+            transition: background 0.3s, color 0.3s;
+        }
+        .theme-dark .chat-header {
+            color: #ff0033;
+            background: #070707;
+            border-bottom: 1px solid #333;
+        }
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.1rem 1.2rem 0.5rem 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        .chat-message {
+            background: #dcf8c6;
+            color: #111;
+            border-radius: 18px 18px 4px 18px;
+            padding: 0.7rem 1.2rem;
+            max-width: 70%;
+            align-self: flex-end;
+            word-break: break-word;
+            font-size: 1.05rem;
+            box-shadow: 0 1px 4px #bdbdbd44;
+            transition: background 0.3s, color 0.3s;
+        }
+        .chat-message.amigo {
+            background: #fff;
+            color: #111;
+            align-self: flex-start;
+            border-radius: 18px 18px 18px 4px;
+        }
+        .theme-dark .chat-message {
+            background: #050805;
+            color: #fff;
+            box-shadow: 0 1px 4px #0008;
+        }
+        .theme-dark .chat-message.amigo {
+            background: #23232a;
+            color: #fff;
+        }
+        .chat-input-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #f7f7f7;
+            border-bottom-left-radius: 18px;
+            border-bottom-right-radius: 18px;
+            padding: 0.7rem 1.2rem;
+            border-top: 1px solid #bdbdbd;
+            transition: background 0.3s;
+        }
+        .theme-dark .chat-input-row {
+            background: #0a0a0c;
+            border-top: 1px solid #333;
+        }
+        .chat-input {
+            flex: 1;
+            padding: 0.8rem 1.1rem;
+            border-radius: 30px;
+            border: 2px solid #00b33c;
+            font-size: 1.08rem;
+            background: #fff;
+            color: #111;
+            outline: none;
+            transition: box-shadow 0.2s, border-color 0.2s, background 0.3s, color 0.3s;
+        }
+        .chat-input:focus {
+            border-color: #00b33c;
+            box-shadow: 0 0 8px #00b33c;
+        }
+        .theme-dark .chat-input {
+            background: #23232a;
+            color: #fff;
+            border: 2px solid #ff0033;
+        }
+        .theme-dark .chat-input:focus {
+            border-color: #ff0033;
+            box-shadow: 0 0 8px #ff0033;
+        }
+        .send-btn {
+            background: #1b1d1c;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .send-btn:hover {
+            background: #00992a;
+        }
+        .theme-dark .send-btn {
+            background: #ff0033;
+        }
+        .theme-dark .send-btn:hover {
+            background: #b80024;
+        }
+        .volver-btn {
+            background: #00b33c;
+            color: #fff;
+            border: none;
+            border-radius: 18px;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 0.5rem 1.5rem;
+            margin: 1.2rem 0 0 1.2rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            align-self: flex-start;
+        }
+        .volver-btn:hover {
+            background: #00992a;
+        }
+        .theme-dark .volver-btn {
+            background: #ff0033;
+        }
+        .theme-dark .volver-btn:hover {
+            background: #b80024;
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-container" id="chat-container">
+        <div class="amigos-titulo">Tus amigos</div>
+        <div class="amigos-desc">Chatea con tus amigos</div>
+        <div id="amigos-lista" class="amigos-lista"></div>
+        <div id="chat-panel" class="chat-panel" style="display:none;">
+            <button class="volver-btn" id="volver-amigos" type="button">Volver a amigos</button>
+            <div class="chat-header" id="chat-header"></div>
+            <div class="chat-messages" id="chat-messages"></div>
+            <form class="chat-input-row" id="chat-form" autocomplete="off">
+                <input type="text" id="chat-input" class="chat-input" placeholder="Escribe un mensaje...">
+                <button type="submit" class="send-btn">&#9658;</button>
+            </form>
+        </div>
+    </div>
+    <script>
+    // Detectar modo claro/oscuro y aplicar clase
+    function aplicarTema() {
+        if (localStorage.getItem('tema') === 'oscuro' || !localStorage.getItem('tema')) {
+            document.body.classList.add('theme-dark');
+        } else {
+            document.body.classList.remove('theme-dark');
+        }
+    }
+    aplicarTema();
+
+    // Permitir cambio de tema en tiempo real si el usuario cambia el modo
+    window.addEventListener('storage', function(e) {
+        if (e.key === 'tema') aplicarTema();
+    });
+
+    // Perfiles falsos (deben coincidir con los de añade-amigos.html)
+    const perfiles = [
+        { nombre: "Ana Torres", usuario: "ana_torres", img: "https://randomuser.me/api/portraits/women/44.jpg" },
+        { nombre: "Carlos Ruiz", usuario: "carlitox", img: "https://randomuser.me/api/portraits/men/32.jpg" },
+        { nombre: "Lucía Gómez", usuario: "lucia.gm", img: "https://randomuser.me/api/portraits/women/68.jpg" },
+        { nombre: "Pedro Sánchez", usuario: "pedrosan", img: "https://randomuser.me/api/portraits/men/41.jpg" },
+        { nombre: "Valentina Ríos", usuario: "valen_rios", img: "https://randomuser.me/api/portraits/women/12.jpg" },
+        { nombre: "Juan Pablo", usuario: "jpablo", img: "https://randomuser.me/api/portraits/men/23.jpg" }
+    ];
+    let amigos = JSON.parse(localStorage.getItem('amigosGithub') || '[]');
+    const lista = document.getElementById('amigos-lista');
+    const chatPanel = document.getElementById('chat-panel');
+    const chatHeader = document.getElementById('chat-header');
+    const chatMessages = document.getElementById('chat-messages');
+    const chatInput = document.getElementById('chat-input');
+    const chatForm = document.getElementById('chat-form');
+    const volverBtn = document.getElementById('volver-amigos');
+    let chatAmigo = null;
+    let chats = JSON.parse(localStorage.getItem('chatsGithub') || '{}');
+
+    function renderAmigos() {
+        lista.innerHTML = "";
+        perfiles.filter(p => amigos.includes(p.usuario)).forEach(p => {
+            const div = document.createElement('div');
+            div.className = 'amigo-card';
+            div.innerHTML = `
+                <img src="${p.img}" alt="${p.nombre}">
+                <div class="amigo-info">
+                    <div class="amigo-nombre">${p.nombre}</div>
+                    <div class="amigo-usuario">@${p.usuario}</div>
+                </div>
+            `;
+            div.onclick = function() {
+                openChat(p);
+            };
+            lista.appendChild(div);
+        });
+    }
+
+    function openChat(amigo) {
+        chatAmigo = amigo;
+        lista.style.display = "none";
+        chatPanel.style.display = "flex";
+        chatHeader.textContent = `Bienvenido al chat con ${amigo.nombre} (@${amigo.usuario})`;
+        renderChatMessages();
+    }
+
+    function renderChatMessages() {
+        chatMessages.innerHTML = "";
+        const mensajes = (chats[chatAmigo.usuario] || []);
+        mensajes.forEach(m => {
+            const div = document.createElement('div');
+            div.className = 'chat-message' + (m.de === 'yo' ? '' : ' amigo');
+            div.textContent = m.texto;
+            chatMessages.appendChild(div);
+        });
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    chatForm.onsubmit = function(e) {
+        e.preventDefault();
+        const texto = chatInput.value.trim();
+        if (!texto || !chatAmigo) return;
+        if (!chats[chatAmigo.usuario]) chats[chatAmigo.usuario] = [];
+        chats[chatAmigo.usuario].push({ de: 'yo', texto });
+        localStorage.setItem('chatsGithub', JSON.stringify(chats));
+        chatInput.value = "";
+        renderChatMessages();
+    };
+
+    volverBtn.onclick = function() {
+        chatPanel.style.display = "none";
+        lista.style.display = "flex";
+    };
+
+    renderAmigos();
+    </script>
+</body>
+</html>

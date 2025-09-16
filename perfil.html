@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil de Usuario</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container perfil-container">
+        <h2 class="neon">Mi Perfil</h2>
+        <form id="perfil-form" enctype="multipart/form-data">
+            <div class="foto-perfil">
+                <img id="img-perfil" src="img/default-profile.png" alt="Foto de perfil" />
+                <input type="file" id="foto" name="foto" accept="image/*">
+            </div>
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" name="nombre" value="">
+            <label for="fecha">Fecha de nacimiento:</label>
+            <input type="date" id="fecha" name="fecha">
+            <label for="descripcion">Descripción personal:</label>
+            <textarea id="descripcion" name="descripcion" rows="3" placeholder="Escribe algo sobre ti..."></textarea>
+            <button type="submit">Guardar cambios</button>
+        </form>
+    </div>
+    <script>
+    // Activar modo claro si el usuario lo eligió
+    document.addEventListener('DOMContentLoaded', function() {
+        if (localStorage.getItem('tema') === 'claro') {
+            document.body.classList.add('theme-light');
+        }
+
+        const perfilForm = document.getElementById('perfil-form');
+        const perfilData = JSON.parse(localStorage.getItem('perfilData') || '{}');
+        if (perfilData.nombre) perfilForm.nombre.value = perfilData.nombre;
+        if (perfilData.fecha) perfilForm.fecha.value = perfilData.fecha;
+        if (perfilData.descripcion) perfilForm.descripcion.value = perfilData.descripcion;
+        if (perfilData.foto) {
+            document.getElementById('img-perfil').src = perfilData.foto;
+        }
+
+        // Vista previa y guardar foto
+        perfilForm.foto.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    document.getElementById('img-perfil').src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Guardar datos al enviar
+        perfilForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nombre = perfilForm.nombre.value;
+            const fecha = perfilForm.fecha.value;
+            const descripcion = perfilForm.descripcion.value;
+            let foto = document.getElementById('img-perfil').src;
+            // Si la foto es la default, no guardar
+            if (foto.includes('default-profile.png')) foto = '';
+            localStorage.setItem('perfilData', JSON.stringify({ nombre, fecha, descripcion, foto }));
+        });
+    });
+    </script>
+</body>
+</html>

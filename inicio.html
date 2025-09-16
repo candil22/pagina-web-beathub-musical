@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Neon Music - Inicio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #181818 60%, #23232a 100%);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            transition: background 0.3s;
+        }
+        .theme-light {
+            background: linear-gradient(135deg, #f3f6fa 60%, #fff 100%) !important;
+        }
+        .container {
+            max-width: 700px;
+            margin: 4rem auto 2rem auto;
+            background: rgba(30,30,30,0.97);
+            border-radius: 32px;
+            box-shadow: 0 12px 48px #000a, 0 2px 16px #ff003344;
+            color: #fff;
+            padding: 3rem 2.5rem 2.5rem 2.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            transition: background 0.3s, color 0.3s;
+        }
+        .theme-light .container {
+            background: #fff;
+            color: #111;
+            box-shadow: 0 8px 32px #00b33c33;
+        }
+        .neon {
+            font-size: 2.8rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 1.7rem;
+            color: #fff;
+            text-shadow: 0 0 32px #ff0033, 0 0 80px #fff;
+            letter-spacing: 3px;
+            transition: color 0.3s, text-shadow 0.3s;
+        }
+        .theme-light .neon {
+            color: #00b33c;
+            text-shadow: 0 0 24px #00b33c, 0 0 40px #fff;
+        }
+        .songs {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .song-card {
+            background: #23232a;
+            border-radius: 18px;
+            box-shadow: 0 0 12px #ff003344;
+            color: #fff;
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            position: relative;
+            transition: box-shadow 0.2s, border-color 0.2s, background 0.2s, color 0.3s;
+        }
+        .theme-light .song-card {
+            background: #f3f6fa;
+            color: #111;
+            box-shadow: 0 0 12px #00b33c33;
+        }
+        .song-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            object-fit: cover;
+            box-shadow: 0 0 8px #0008;
+            border: 2px solid #ff0033;
+            background: #fff;
+            flex-shrink: 0;
+            transition: border 0.3s, background 0.3s;
+        }
+        .theme-light .song-img {
+            border: 2px solid #00b33c;
+            background: #fff;
+        }
+        .song-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+            min-width: 0;
+        }
+        .song-title {
+            font-size: 1.18rem;
+            font-weight: bold;
+            margin-bottom: 0.2rem;
+        }
+        .song-artist {
+            font-size: 1.05rem;
+            color: #ff0033;
+            margin-bottom: 0.2rem;
+            transition: color 0.3s;
+        }
+        .theme-light .song-artist {
+            color: #00b33c;
+        }
+        .song-play {
+            background: #000;
+            color: #fff;
+            border: 2px solid #fff;
+            border-radius: 0 18px 0 18px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            padding: 0.5rem 1.3rem;
+            cursor: pointer;
+            min-width: 120px;
+            max-width: 120px;
+            text-align: center;
+            transition: box-shadow 0.2s, border-color 0.2s, background 0.2s, color 0.2s;
+            display: inline-block;
+        }
+        .song-play:hover {
+            box-shadow: 0 0 12px #ff0033;
+            border-color: #ff0033;
+            background: #23232a;
+            color: #ff0033;
+        }
+        .theme-light .song-play {
+            background: #fff;
+            color: #00b33c;
+            border: 2px solid #00b33c;
+        }
+        .theme-light .song-play:hover {
+            box-shadow: 0 0 12px #00b33c;
+            border-color: #00b33c;
+            background: #e6e6e6;
+            color: #111;
+        }
+        .song-card audio {
+            margin-left: 1.5rem;
+            width: 160px;
+            outline: none;
+            display: none;
+        }
+        @media (max-width: 800px) {
+            .container {
+                max-width: 98vw;
+                padding: 1.2rem 0.5rem;
+            }
+            .song-card img {
+                width: 60px;
+                height: 60px;
+            }
+            .song-play {
+                min-width: 90px;
+                max-width: 90px;
+            }
+            .song-card audio {
+                width: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="sidebar-toggle" class="sidebar-toggle">
+        <span class="arrow">&#x25B6;</span>
+    </div>
+    <div class="sidebar" id="sidebar">
+        <button class="perfil-btn" onclick="window.location.href='perfil.html'">Perfil</button>
+        <button class="perfil-btn" onclick="window.location.href='explorar.html'">Explorar</button>
+        <button class="perfil-btn" onclick="window.location.href='inicio.html'">Inicio</button>
+        <button class="perfil-btn" onclick="window.location.href='sala-de-estar.html'">Sala de estar</button>
+    </div>
+    <div class="container">
+        <h2 id="saludo" class="neon">Bienvenido a Neon Music</h2>
+        <div id="canciones" class="songs"></div>
+    </div>
+    <script>
+    // Sidebar desplegable animada
+    const sidebar = document.getElementById('sidebar');
+    const toggle = document.getElementById('sidebar-toggle');
+    const arrow = toggle.querySelector('.arrow');
+    let sidebarOpen = true;
+    toggle.onclick = function() {
+        sidebarOpen = !sidebarOpen;
+        if (sidebarOpen) {
+            sidebar.classList.remove('sidebar-collapsed');
+            arrow.style.transform = 'rotate(0deg)';
+        } else {
+            sidebar.classList.add('sidebar-collapsed');
+            arrow.style.transform = 'rotate(180deg)';
+        }
+    };
+    // Cambia la luz de la flecha según el modo
+    document.addEventListener('DOMContentLoaded', function() {
+        if (localStorage.getItem('tema') === 'claro') {
+            document.body.classList.add('theme-light');
+        }
+    });
+
+    // Ejemplo de canciones para mostrar en inicio
+    const cancionesEjemplo = [
+        {
+            nombre: 'Blinding Lights',
+            artista: 'The Weeknd',
+            img: 'https://i.scdn.co/image/ab67616d0000b273c6b6e6e3e1a7e2e2e2e2e2',
+            audio: 'https://cdn.pixabay.com/audio/2022/10/16/audio_12b6fae6c7.mp3'
+        },
+        {
+            nombre: 'Tusa',
+            artista: 'Karol G & Nicki Minaj',
+            img: 'https://i.scdn.co/image/ab67616d0000b273e6e6e6e6e6e6e6e6e6e6e6e6',
+            audio: 'https://cdn.pixabay.com/audio/2022/10/16/audio_12b6fae6c7.mp3'
+        },
+        {
+            nombre: 'Levitating',
+            artista: 'Dua Lipa',
+            img: 'https://i.scdn.co/image/ab67616d0000b273f6f6f6f6f6f6f6f6f6f6f6f6',
+            audio: 'https://cdn.pixabay.com/audio/2022/10/16/audio_12b6fae6c7.mp3'
+        }
+    ];
+    const cancionesDiv = document.getElementById('canciones');
+    function renderCancionesInicio() {
+        cancionesDiv.innerHTML = '';
+        cancionesEjemplo.forEach((c, idx) => {
+            const card = document.createElement('div');
+            card.className = 'song-card';
+            card.innerHTML = `
+                <img src="${c.img}" alt="${c.nombre}" class="song-img">
+                <div class="song-info">
+                    <div class="song-title">${c.nombre}</div>
+                    <div class="song-artist">${c.artista}</div>
+                </div>
+                <audio src="${c.audio}"></audio>
+                <button class="song-play">Reproducir</button>
+            `;
+            // Reproducir audio al hacer click en la tarjeta (excepto el botón)
+            card.onclick = function(e) {
+                if (e.target.classList.contains('song-play')) return;
+                const audio = card.querySelector('audio');
+                document.querySelectorAll('.song-card audio').forEach(a => {
+                    if (a !== audio) { a.pause(); a.currentTime = 0; a.style.display = 'none'; }
+                });
+                audio.style.display = 'inline-block';
+                audio.play();
+            };
+            // Reproducir audio al hacer click en el botón
+            card.querySelector('.song-play').onclick = function(e) {
+                e.stopPropagation();
+                const audio = card.querySelector('audio');
+                document.querySelectorAll('.song-card audio').forEach(a => {
+                    if (a !== audio) { a.pause(); a.currentTime = 0; a.style.display = 'none'; }
+                });
+                audio.style.display = 'inline-block';
+                audio.play();
+            };
+            cancionesDiv.appendChild(card);
+        });
+    }
+    renderCancionesInicio();
+    </script>
+    <script src="java/main.js"></script>
+</body>
+</html>

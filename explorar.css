@@ -1,0 +1,127 @@
+/* Estilos específicos para la página de "Explorar" */
+.explorar-titulo {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+}
+
+.explorar-subtitulo {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    font-size: 1.2rem;
+    color: #bbb;
+}
+
+.theme-light .explorar-subtitulo {
+    color: #555;
+}
+
+.genero-titulo {
+    margin: 2.5rem 0 1rem 1.5rem;
+    font-size: 1.5rem;
+    color: #ff0033;
+    font-weight: bold;
+}
+
+.fila-tarjetas {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    padding: 0 1.5rem 1.5rem 1.5rem;
+    scrollbar-width: thin;
+    scrollbar-color: #ff0033 #23232a;
+}
+
+.fila-tarjetas::-webkit-scrollbar {
+    height: 8px;
+}
+
+.fila-tarjetas::-webkit-scrollbar-track {
+    background: #23232a;
+    border-radius: 10px;
+}
+
+.fila-tarjetas::-webkit-scrollbar-thumb {
+    background-color: #ff0033;
+    border-radius: 10px;
+    border: 2px solid #23232a;
+}
+
+.theme-light .fila-tarjetas::-webkit-scrollbar-thumb {
+    background-color: #00b33c;
+    border-color: #f3f6fa;
+}
+
+.buscador-animado {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+#buscador {
+    width: 100%;
+    max-width: 600px;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 2rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+#buscador.activo {
+    box-shadow: 0 0 0 3px #ff0033;
+}
+
+.tarjeta-musical {
+    min-width: 180px;
+    max-width: 180px;
+    background: #111;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px #0003;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    cursor: pointer;
+}
+
+.tarjeta-musical.oculta {
+    opacity: 0;
+    pointer-events: none;
+    height: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.tarjeta-musical img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.info-musical {
+    padding: 1rem;
+    text-align: center;
+}
+
+.nombre-cancion {
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.artista {
+    font-size: 0.9rem;
+    color: #bbb;
+}
+
+.theme-light .artista {
+    color: #555;
+}
+
+@media (max-width: 768px) {
+    .explorar-titulo {
+        font-size: 2rem;
+    }
+    .explorar-subtitulo {
+        font-size: 1rem;
+    }
+}
